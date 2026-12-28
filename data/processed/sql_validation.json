@@ -1,0 +1,40 @@
+{
+  "engine": "DuckDB 1.5.6",
+  "note": "MySQL 8 script is provided but was not executed on this machine.",
+  "sql_files": [
+    "rfm_duckdb.sql",
+    "rfm_mysql.sql",
+    "schema.sql"
+  ],
+  "sql_totals": {
+    "rows": 388475,
+    "customers": 4324,
+    "orders": 18283,
+    "revenue": 8351998.73
+  },
+  "pandas_totals": {
+    "customers": 4324,
+    "orders": 18283,
+    "revenue": 8351998.73
+  },
+  "comparisons": {
+    "customers_only_in_pandas": 0,
+    "customers_only_in_sql": 0,
+    "recency_mismatches": 0,
+    "frequency_mismatches": 0,
+    "monetary_mismatches": 0,
+    "r_score_mismatches": 2,
+    "f_score_mismatches": 2,
+    "m_score_mismatches": 2,
+    "segment_mismatches": 2
+  },
+  "mysql_scripts_syntax": {
+    "parsed": true,
+    "version": "30.41.0",
+    "files": [
+      "rfm_mysql.sql",
+      "schema.sql"
+    ]
+  },
+  "segment_mismatch_crosswalk_rows": 2
+}

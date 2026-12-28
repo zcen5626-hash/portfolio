@@ -1,0 +1,23 @@
+# Local environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets and local settings
+.env
+.streamlit/secrets.toml
+
+# Raw data is large and should be downloaded from its official source.
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+
+# Temporary / OS files
+*.tmp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

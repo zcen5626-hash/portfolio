@@ -1,0 +1,143 @@
+{
+  "source_file": "Online_Retail.csv",
+  "input_encoding": "cp1252",
+  "datetime_format": "%m/%d/%y %H:%M",
+  "currency": "GBP",
+  "timezone": "Europe/London",
+  "amount_definition": "quantity * unit_price (derived)",
+  "input_columns": [
+    "InvoiceNo",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "UnitPrice",
+    "CustomerID",
+    "Country"
+  ],
+  "column_mapping": {
+    "order_id": "InvoiceNo",
+    "customer_id": "CustomerID",
+    "order_time": "InvoiceDate",
+    "quantity": "Quantity",
+    "unit_price": "UnitPrice",
+    "stock_code": "StockCode",
+    "description": "Description",
+    "country": "Country"
+  },
+  "exclude_non_product": true,
+  "non_product_codes": "POST,DOT,M,C2,D,S,BANK CHARGES,AMAZONFEE,CRUK,PADS,B,ADJUST,GIFT_0001_10,GIFT_0001_20,GIFT_0001_30,GIFT_0001_40,GIFT_0001_50",
+  "match_cancellations": true,
+  "cancellation_match": {
+    "c_lines": 8905,
+    "candidate_pairs": 4054,
+    "matched_c_lines": 2761,
+    "matched_positive_rows": 2761,
+    "matched_c_invoices": 1217,
+    "matched_positive_invoices": 1290,
+    "matched_positive_amount": 400249.92,
+    "matched_c_amount": -400249.92,
+    "unmatched_c_lines": 6144,
+    "unmatched_c_amount": -211092.17,
+    "same_day_matches": 8
+  },
+  "row_funnel": [
+    {
+      "step": "drop missing/blank order_id",
+      "rows_before": 541909,
+      "rows_after": 541909,
+      "dropped": 0,
+      "amount_removed": 0.0
+    },
+    {
+      "step": "drop missing/blank customer_id (needed for customer-level RFM)",
+      "rows_before": 541909,
+      "rows_after": 406829,
+      "dropped": 135080,
+      "amount_removed": 1447682.12
+    },
+    {
+      "step": "parse order_time (drop invalid dates)",
+      "rows_before": 406829,
+      "rows_after": 406829,
+      "dropped": 0,
+      "amount_removed": 0.0
+    },
+    {
+      "step": "coerce numeric fields (drop non-numeric values)",
+      "rows_before": 406829,
+      "rows_after": 406829,
+      "dropped": 0,
+      "amount_removed": 0.0
+    },
+    {
+      "step": "drop non-positive quantity (returns/cancellations)",
+      "rows_before": 406829,
+      "rows_after": 397924,
+      "dropped": 8905,
+      "amount_removed": -611342.09
+    },
+    {
+      "step": "drop original positive lines exactly reversed by a C invoice",
+      "rows_before": 397924,
+      "rows_after": 395163,
+      "dropped": 2761,
+      "amount_removed": 400249.92
+    },
+    {
+      "step": "drop non-positive unit_price (free/zero-priced lines)",
+      "rows_before": 395163,
+      "rows_after": 395123,
+      "dropped": 40,
+      "amount_removed": 0.0
+    },
+    {
+      "step": "drop non-positive amount (refunds/adjustments)",
+      "rows_before": 395123,
+      "rows_after": 395123,
+      "dropped": 0,
+      "amount_removed": 0.0
+    },
+    {
+      "step": "drop requested non-product stock codes (postage/manual/adjustment)",
+      "rows_before": 395123,
+      "rows_after": 393620,
+      "dropped": 1503,
+      "amount_removed": 135873.61
+    },
+    {
+      "step": "drop exact duplicate rows (conservative: identical across retained columns)",
+      "rows_before": 393620,
+      "rows_after": 388475,
+      "dropped": 5145,
+      "amount_removed": 23285.64
+    }
+  ],
+  "raw_rows": 541909,
+  "diagnostics_before_value_filters": {
+    "cancellation_status_rows": 0,
+    "negative_quantity_rows": 8905,
+    "nonpositive_unit_price_rows": 40,
+    "nonpositive_amount_rows": 8945,
+    "order_id_c_prefix_rows": 8905
+  },
+  "final": {
+    "rows": 388475,
+    "customers": 4324,
+    "orders": 18283,
+    "revenue": 8351998.73,
+    "min_order_time": "2010-12-01 08:26:00",
+    "max_order_time": "2011-12-09 12:50:00"
+  },
+  "retained_share": 0.7169,
+  "notes": [
+    "Missing customer_id is dropped because it cannot be assigned to a customer-level RFM.",
+    "Returns/cancellations are excluded, not netted into another customer's revenue.",
+    "With --match-cancellations, the closest earlier positive line that a C invoice exactly reverses is also dropped; partial/ambiguous returns stay unmatched and are disclosed.",
+    "Outliers are not automatically removed; inspect them and report sensitivity.",
+    "Time is stored as a single analysis timezone without tzinfo; label it in the report.",
+    "When both source amount and quantity/unit_price exist, source amount is used.",
+    "Non-product stock codes are only excluded when --exclude-non-product is supplied.",
+    "Dropping missing customer rows can remove negative adjustment lines, so that funnel step's amount_removed is not a meaningful revenue impact."
+  ]
+}
