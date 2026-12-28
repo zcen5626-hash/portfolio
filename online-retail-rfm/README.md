@@ -4,7 +4,7 @@
 
 ![BI 看板总览](assets/screenshots/01_overview.png)
 
-[分析报告](reports/analysis_report.md) ｜ [数据审计](reports/01_data_audit.md) ｜ [SQL 脚本](sql/) ｜ [复现脚本](src/run_pipeline.py)
+[GitHub 项目页](https://github.com/zcen5626-hash/portfolio/tree/main/online-retail-rfm) ｜ [分析报告](reports/analysis_report.md) ｜ [数据审计](reports/01_data_audit.md) ｜ [SQL 脚本](sql/) ｜ [复现脚本](src/run_pipeline.py)
 
 ## 项目状态
 
@@ -16,9 +16,10 @@
 | 报告、审计、测试 | 完成 |
 | DuckDB 复算 / MySQL 语法解析 | 完成 |
 | MySQL 8 实际执行 | 未做，本机没有 MySQL 服务 |
-| 公网部署 | 未做，需要你的 GitHub 和 Streamlit Cloud 账号 |
+| GitHub 接入 | 已接入 `portfolio/online-retail-rfm` |
+| 公网部署 | 未做，后续在 Streamlit Cloud 操作 |
 
-线上地址暂时没有。本目录设计为放进作品集仓库 [zcen5626-hash/portfolio](https://github.com/zcen5626-hash/portfolio) 的 `online-retail-rfm/` 下；发布步骤见文末，我没有在 README 里放一个不能访问的链接。
+线上地址暂时没有。项目已接入作品集仓库 [zcen5626-hash/portfolio](https://github.com/zcen5626-hash/portfolio) 的 `online-retail-rfm/` 目录；发布步骤见文末，我没有在 README 里放一个不能访问的链接。
 
 ## 关键发现
 
@@ -195,7 +196,7 @@ online-retail-rfm/
 ## 还没做和下一步
 
 - 没有 MySQL 8 服务，所以 `rfm_mysql.sql` 只做了语法解析和 DuckDB 等价复算，没有真实 MySQL 执行结果。
-- 没有在公网部署，也没有 GitHub 仓库链接；本地截图和运行结果已经验证。
+- 没有在 Streamlit Community Cloud 部署，公网链接还没生成；GitHub 仓库和本地截图、测试已经验证。
 - 未做 KMeans、流失预测或 A/B 实验。RFM 是描述性分层，不能替代预测模型，也不能说明“因为低 R 所以流失”。
 - 没有成本、毛利、营销触达和退货原因数据，所以 M 不是利润，也不能计算 ROI。
 - 部分退货没有强行净额化。若有退货原因、原订单号或库存系统数据，可以把退货匹配做成一對一或一对多的冲销，并单独给敏感性结果。
@@ -213,7 +214,7 @@ online-retail-rfm/
 
 步骤：
 
-1. 把本目录推到 `portfolio` 的 `online-retail-rfm/` 下（不要提交 `data/raw/Online_Retail.csv`、`.env`、`.streamlit/secrets.toml`）。
+1. 本目录已经推送到 `portfolio` 的 `online-retail-rfm/` 下（原始 CSV、`.env`、`.streamlit/secrets.toml` 均未提交）。
 2. 登录 <https://share.streamlit.io>，选择 `portfolio` 仓库和 `main` 分支，入口填 `online-retail-rfm/app/streamlit_app.py`。
 3. 部署后从无痕窗口打开，检查顶部 KPI、RFM 页、订单明细和 CSV 下载。
 4. 把公网链接补到 README 顶部和简历里，再删掉“未部署”这句话。
