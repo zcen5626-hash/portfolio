@@ -1,0 +1,99 @@
+{
+  "snapshot_date": "2011-12-10",
+  "high_threshold": 4,
+  "customers": 4324,
+  "orders": 18283,
+  "revenue": 8351998.73,
+  "repeat_customers": 2822,
+  "repeat_rate": 0.6526,
+  "avg_order_value": 456.82,
+  "method": {
+    "recency": "(snapshot_date - date(last_order_time)) in days",
+    "frequency": "COUNT(DISTINCT order_id)",
+    "monetary": "SUM(cleaned amount)",
+    "scores": "1-5 quintiles: rank(method='first') then qcut(5); R is reversed",
+    "segments": "R/F/M score >= high_threshold is high; all 8 combinations mapped"
+  },
+  "segment_summary": [
+    {
+      "segment": "重要价值客户",
+      "customers": 940,
+      "customer_share": 0.2174,
+      "revenue": 5581468.79,
+      "revenue_share": 0.6683
+    },
+    {
+      "segment": "重要发展客户",
+      "customers": 109,
+      "customer_share": 0.0252,
+      "revenue": 170216.16,
+      "revenue_share": 0.0204
+    },
+    {
+      "segment": "重要保持客户",
+      "customers": 419,
+      "customer_share": 0.0969,
+      "revenue": 1084536.07,
+      "revenue_share": 0.1299
+    },
+    {
+      "segment": "重要挽留客户",
+      "customers": 262,
+      "customer_share": 0.0606,
+      "revenue": 505158.59,
+      "revenue_share": 0.0605
+    },
+    {
+      "segment": "一般价值客户",
+      "customers": 173,
+      "customer_share": 0.04,
+      "revenue": 113799.42,
+      "revenue_share": 0.0136
+    },
+    {
+      "segment": "一般发展客户",
+      "customers": 508,
+      "customer_share": 0.1175,
+      "revenue": 196655.59,
+      "revenue_share": 0.0235
+    },
+    {
+      "segment": "一般保持客户",
+      "customers": 198,
+      "customer_share": 0.0458,
+      "revenue": 115430.06,
+      "revenue_share": 0.0138
+    },
+    {
+      "segment": "一般挽留客户",
+      "customers": 1715,
+      "customer_share": 0.3966,
+      "revenue": 584734.05,
+      "revenue_share": 0.07
+    }
+  ],
+  "score_distribution": {
+    "r_score": {
+      "1": 865,
+      "2": 865,
+      "3": 864,
+      "4": 865,
+      "5": 865
+    },
+    "f_score": {
+      "1": 865,
+      "2": 865,
+      "3": 864,
+      "4": 865,
+      "5": 865
+    },
+    "m_score": {
+      "1": 865,
+      "2": 865,
+      "3": 864,
+      "4": 865,
+      "5": 865
+    }
+  },
+  "input_rows": 388475
+}
