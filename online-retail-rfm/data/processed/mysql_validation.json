@@ -1,0 +1,46 @@
+{
+  "engine": "MySQL 8.4.11",
+  "note": "MySQL 8.4.11 executed on 2026-12-30; the Python result remains the canonical 8-class label source.",
+  "mysql_counts": {
+    "customers": 4324,
+    "orders": 18283,
+    "revenue": 8351998.73
+  },
+  "pandas_counts": {
+    "customers": 4324,
+    "orders": 18283,
+    "revenue": 8351998.73
+  },
+  "mysql_segment_counts": {
+    "一般挽留客户": 1716,
+    "重要价值客户": 939,
+    "一般发展客户": 508,
+    "重要保持客户": 419,
+    "重要挽留客户": 262,
+    "一般保持客户": 197,
+    "一般价值客户": 174,
+    "重要发展客户": 109
+  },
+  "pandas_segment_counts": {
+    "一般挽留客户": 1715,
+    "重要价值客户": 940,
+    "一般发展客户": 508,
+    "重要保持客户": 419,
+    "重要挽留客户": 262,
+    "一般保持客户": 198,
+    "一般价值客户": 173,
+    "重要发展客户": 109
+  },
+  "comparisons": {
+    "customers_only_in_pandas": 0,
+    "customers_only_in_mysql": 0,
+    "last_order_time_mismatches": 0,
+    "recency_mismatches": 0,
+    "frequency_mismatches": 0,
+    "monetary_mismatches": 0,
+    "r_score_mismatches": 2,
+    "f_score_mismatches": 2,
+    "m_score_mismatches": 2,
+    "segment_mismatches": 2
+  }
+}

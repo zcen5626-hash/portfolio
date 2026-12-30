@@ -1,6 +1,6 @@
 {
   "engine": "DuckDB 1.5.6",
-  "note": "MySQL 8 script is provided but was not executed on this machine.",
+  "note": "DuckDB equivalent; actual MySQL 8.4.11 execution is recorded in data/processed/mysql_validation.json.",
   "sql_files": [
     "rfm_duckdb.sql",
     "rfm_mysql.sql",

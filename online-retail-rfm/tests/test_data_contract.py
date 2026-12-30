@@ -54,6 +54,20 @@ def test_rfm_contract_and_totals():
     assert summary["snapshot_date"] == "2011-12-10"
 
 
+def test_mysql_reconciliation_is_documented():
+    validation = read_json("data/processed/mysql_validation.json")
+    assert validation["mysql_counts"] == {
+        "customers": 4324,
+        "orders": 18283,
+        "revenue": 8351998.73,
+    }
+    assert validation["mysql_counts"] == validation["pandas_counts"]
+    assert validation["comparisons"]["recency_mismatches"] == 0
+    assert validation["comparisons"]["frequency_mismatches"] == 0
+    assert validation["comparisons"]["monetary_mismatches"] == 0
+    assert validation["comparisons"]["segment_mismatches"] == 2
+
+
 def test_sql_reconciliation_is_documented():
     validation = read_json("data/processed/sql_validation.json")
     assert validation["sql_totals"]["customers"] == validation["pandas_totals"]["customers"]

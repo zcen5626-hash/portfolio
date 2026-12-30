@@ -4,7 +4,7 @@
 
 ![BI 看板总览](assets/screenshots/01_overview.png)
 
-[在线看板](https://online-retail-rfm.streamlit.app/) ｜ [GitHub 项目页](https://github.com/zcen5626-hash/portfolio/tree/main/online-retail-rfm) ｜ [分析报告](reports/analysis_report.md) ｜ [数据审计](reports/01_data_audit.md) ｜ [SQL 脚本](sql/) ｜ [复现脚本](src/run_pipeline.py)
+[在线看板](https://online-retail-rfm.streamlit.app/) ｜ [GitHub 项目页](https://github.com/zcen5626-hash/portfolio/tree/main/online-retail-rfm) ｜ [分析报告](reports/analysis_report.md) ｜ [数据审计](reports/01_data_audit.md) ｜ [MySQL 实跑记录](reports/mysql_verification.md) ｜ [SQL 脚本](sql/) ｜ [复现脚本](src/run_pipeline.py)
 
 ## 项目状态
 
@@ -12,10 +12,10 @@
 |---|---|
 | 数据审计、清洗、取消匹配 | 完成 |
 | RFM 五分位与 8 类分层 | 完成 |
-| Streamlit + Plotly BI 看板 | 完成，本地运行 |
+| Streamlit + Plotly BI 看板 | 完成，已部署 |
 | 报告、审计、测试 | 完成 |
-| DuckDB 复算 / MySQL 语法解析 | 完成 |
-| MySQL 8 实际执行 | 未做，本机没有 MySQL 服务 |
+| DuckDB + MySQL 8.4.11 复算 | 完成 |
+| MySQL 8 实际执行 | 完成，MySQL 8.4.11，388,475 行入库 |
 | GitHub 接入 | 已接入 `portfolio/online-retail-rfm` |
 | 公网部署 | 已部署 [online-retail-rfm.streamlit.app](https://online-retail-rfm.streamlit.app/) |
 
@@ -133,26 +133,28 @@ python -m pytest -q
 
 对账结果：
 
-- 客户数 4,324、订单数 18,283、金额 £8,351,998.73，SQL 与 pandas 一致。
-- 逐客户 R/F/M 原始值 0 差异。
-- R/F/M 分数各有 2 个边界客户不同；8 类标签最终 2 人不同。原因是 MySQL/DuckDB 的 `NTILE` 与 Python 的 `rank+qcut` 对并列边界的处理不同。
-- `sql/rfm_mysql.sql` 没有在本机 MySQL 8 里执行；MySQL 语法用 sqlglot 做过解析，但不能把解析通过写成“数据库验证通过”。明细见 [data/processed/sql_validation.json](data/processed/sql_validation.json) 和 [reports/sql_segment_crosswalk.csv](reports/sql_segment_crosswalk.csv)。
+- MySQL 8.4.11 实际入库 388,475 行；客户数 4,324、订单数 18,283、金额 £8,351,998.73，与 pandas 一致。
+- 逐客户 R/F/M 原始值 0 差异；最近购买时间 0 差异。
+- R/F/M 分数各有 2 个边界客户不同，6 个分数边界客户中最终 2 人分层不同。原因是 `NTILE` 与 Python `rank+qcut` 对并列边界的处理不同。
+- MySQL 实际执行记录：[reports/mysql_verification.md](reports/mysql_verification.md)；机器可读结果：[data/processed/mysql_validation.json](data/processed/mysql_validation.json)、[reports/mysql_segment_crosswalk.csv](reports/mysql_segment_crosswalk.csv)。
+- DuckDB 等价实现的结果见 [data/processed/sql_validation.json](data/processed/sql_validation.json) 和 [reports/sql_segment_crosswalk.csv](reports/sql_segment_crosswalk.csv)。
 
 ## 简历可用表述
 
-下面只写已经做过的部分；MySQL 8 实际执行还没有完成，放进简历前要先补上，或者不要写。
+下面只写已经做过的部分；公网看板和 MySQL 8 实际执行都已完成。
 
 > **Online Retail 客户价值 BI 看板与 RFM 分层**｜Python · SQL · Streamlit
 > - 清洗 541,909 行英国电商订单，处理缺失客户、取消/退货冲销、邮费/手续费、零价行和重复行，保留 388,475 行有效商品订单，覆盖 4,324 名客户；输出可审计的清洗漏斗和金额对账。
 > - 按 2011-12-10 快照计算 R/F/M，用五分位打分并划分 8 类客户；940 名重要价值客户（21.7%）贡献 66.8% 销售额，识别 681 名高历史价值但近期不活跃客户（15.7% 客户、19.0% 销售额）。
-> - 编写 MySQL 8 CTE/窗口函数复算脚本，并用 DuckDB 执行等价逻辑：客户数、订单数、金额和逐客户 R/F/M 与 pandas 一致，2 名边界客户的分数差异单独披露。
+> - 在 MySQL 8.4.11 实际建库并导入 388,475 行，执行 CTE/窗口函数复算；客户数、订单数、金额和逐客户 R/F/M 与 pandas 一致，6 个边界客户的评分差异、2 人的分层差异单独披露。
+> - 另用 DuckDB 做等价复算，并把 MySQL、DuckDB 和 pandas 的三套结果都写进报告。
 > - 用 Streamlit + Plotly 搭建四页签 BI 看板，支持日期、国家、分层筛选，查看经营趋势、TOP 国家/商品、客户集中度、RFM 分布、客户名单和订单明细，并导出 CSV。
 
 如果简历只有两行：
 
 > **Online Retail 客户价值 BI 看板与 RFM 分层**｜Python · SQL · Streamlit
 > - 清洗 54.2 万行订单并保留 38.8 万行有效商品购买，按 R/F/M 五分位划分 8 类客户；940 名核心客户贡献 66.8% 销售额，识别 681 名高价值沉睡客户。
-> - 用 DuckDB 与 pandas 双实现核对 RFM，搭建 Streamlit BI 看板支持日期/国家/分层筛选、客户名单查询和订单 CSV 导出。
+> - 用 MySQL 8.4.11 实际入库并核对 RFM，DuckDB 作为第二实现；搭建 Streamlit BI 看板支持日期/国家/分层筛选、客户名单查询和订单 CSV 导出。
 
 ## 项目结构
 
@@ -171,10 +173,13 @@ online-retail-rfm/
 │     ├─ cleaning_summary.json
 │     ├─ rfm_summary.json
 │     ├─ raw_audit.json
-│     └─ sql_validation.json
+│     ├─ sql_validation.json
+│     ├─ mysql_rfm_validation.tsv
+│     └─ mysql_validation.json
 ├─ reports/
 │  ├─ analysis_report.md
 │  ├─ 01_data_audit.md
+│  ├─ mysql_verification.md
 │  ├─ eda_summary.json
 │  ├─ monthly_summary.csv
 │  ├─ segment_summary.csv
@@ -184,6 +189,7 @@ online-retail-rfm/
 │  ├─ cohort_retention.csv
 │  ├─ threshold_sensitivity.csv
 │  ├─ sql_segment_crosswalk.csv
+│  ├─ mysql_segment_crosswalk.csv
 │  └─ figures/
 ├─ sql/
 ├─ src/
@@ -195,8 +201,7 @@ online-retail-rfm/
 
 ## 还没做和下一步
 
-- 没有 MySQL 8 服务，所以 `rfm_mysql.sql` 只做了语法解析和 DuckDB 等价复算，没有真实 MySQL 执行结果。
-- 公网看板已部署并验证，但 MySQL 8 实际执行仍是待补项。
+- 本机 MySQL 8.4.11 以 `E:\MySQL8` 便携目录方式运行，还没有注册成 Windows 服务/开机自启；服务化需要管理员权限。
 - 未做 KMeans、流失预测或 A/B 实验。RFM 是描述性分层，不能替代预测模型，也不能说明“因为低 R 所以流失”。
 - 没有成本、毛利、营销触达和退货原因数据，所以 M 不是利润，也不能计算 ROI。
 - 部分退货没有强行净额化。若有退货原因、原订单号或库存系统数据，可以把退货匹配做成一對一或一对多的冲销，并单独给敏感性结果。
