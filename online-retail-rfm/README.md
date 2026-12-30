@@ -4,7 +4,7 @@
 
 ![BI 看板总览](assets/screenshots/01_overview.png)
 
-[GitHub 项目页](https://github.com/zcen5626-hash/portfolio/tree/main/online-retail-rfm) ｜ [分析报告](reports/analysis_report.md) ｜ [数据审计](reports/01_data_audit.md) ｜ [SQL 脚本](sql/) ｜ [复现脚本](src/run_pipeline.py)
+[在线看板](https://online-retail-rfm.streamlit.app/) ｜ [GitHub 项目页](https://github.com/zcen5626-hash/portfolio/tree/main/online-retail-rfm) ｜ [分析报告](reports/analysis_report.md) ｜ [数据审计](reports/01_data_audit.md) ｜ [SQL 脚本](sql/) ｜ [复现脚本](src/run_pipeline.py)
 
 ## 项目状态
 
@@ -17,9 +17,9 @@
 | DuckDB 复算 / MySQL 语法解析 | 完成 |
 | MySQL 8 实际执行 | 未做，本机没有 MySQL 服务 |
 | GitHub 接入 | 已接入 `portfolio/online-retail-rfm` |
-| 公网部署 | 未做，后续在 Streamlit Cloud 操作 |
+| 公网部署 | 已部署 [online-retail-rfm.streamlit.app](https://online-retail-rfm.streamlit.app/) |
 
-线上地址暂时没有。项目已接入作品集仓库 [zcen5626-hash/portfolio](https://github.com/zcen5626-hash/portfolio) 的 `online-retail-rfm/` 目录；发布步骤见文末，我没有在 README 里放一个不能访问的链接。
+线上看板：[https://online-retail-rfm.streamlit.app/](https://online-retail-rfm.streamlit.app/)。项目在作品集仓库 [zcen5626-hash/portfolio](https://github.com/zcen5626-hash/portfolio) 的 `online-retail-rfm/` 目录；默认全量视图已核对为 4,324 客户、18,283 订单、£8,351,999。
 
 ## 关键发现
 
@@ -140,7 +140,7 @@ python -m pytest -q
 
 ## 简历可用表述
 
-下面只写已经做过的部分；公网部署和 MySQL 8 实际执行没有完成，放进简历前要先补上，或者不要写。
+下面只写已经做过的部分；MySQL 8 实际执行还没有完成，放进简历前要先补上，或者不要写。
 
 > **Online Retail 客户价值 BI 看板与 RFM 分层**｜Python · SQL · Streamlit
 > - 清洗 541,909 行英国电商订单，处理缺失客户、取消/退货冲销、邮费/手续费、零价行和重复行，保留 388,475 行有效商品订单，覆盖 4,324 名客户；输出可审计的清洗漏斗和金额对账。
@@ -196,28 +196,24 @@ online-retail-rfm/
 ## 还没做和下一步
 
 - 没有 MySQL 8 服务，所以 `rfm_mysql.sql` 只做了语法解析和 DuckDB 等价复算，没有真实 MySQL 执行结果。
-- 没有在 Streamlit Community Cloud 部署，公网链接还没生成；GitHub 仓库和本地截图、测试已经验证。
+- 公网看板已部署并验证，但 MySQL 8 实际执行仍是待补项。
 - 未做 KMeans、流失预测或 A/B 实验。RFM 是描述性分层，不能替代预测模型，也不能说明“因为低 R 所以流失”。
 - 没有成本、毛利、营销触达和退货原因数据，所以 M 不是利润，也不能计算 ROI。
 - 部分退货没有强行净额化。若有退货原因、原订单号或库存系统数据，可以把退货匹配做成一對一或一对多的冲销，并单独给敏感性结果。
 - 若要继续，我建议先补两件事：一是用业务确认阈值 4 和召回名单，二是把每个分层的触达结果做成实验，而不是继续堆模型。
 
-## 发布到 Streamlit Community Cloud
+## 在线看板与更新
 
-代码结构已经按 Streamlit Cloud 准备：入口是 `app/streamlit_app.py`，依赖文件在 `app/requirements.txt`（根目录 `requirements.txt` 转发到它，方便本地安装），预处理数据随仓库提供。
+在线看板：<https://online-retail-rfm.streamlit.app/>
 
-放进 `portfolio` 仓库后，Streamlit Cloud 选择的是：
+Streamlit Community Cloud 的配置是：
 
 - Repository：`zcen5626-hash/portfolio`
 - Branch：`main`
 - Main file path：`online-retail-rfm/app/streamlit_app.py`
+- Requirements：`online-retail-rfm/app/requirements.txt`
 
-步骤：
-
-1. 本目录已经推送到 `portfolio` 的 `online-retail-rfm/` 下（原始 CSV、`.env`、`.streamlit/secrets.toml` 均未提交）。
-2. 登录 <https://share.streamlit.io>，选择 `portfolio` 仓库和 `main` 分支，入口填 `online-retail-rfm/app/streamlit_app.py`。
-3. 部署后从无痕窗口打开，检查顶部 KPI、RFM 页、订单明细和 CSV 下载。
-4. 把公网链接补到 README 顶部和简历里，再删掉“未部署”这句话。
+看板读取仓库里的 `data/processed/`，不连接 MySQL，也不需要 `.streamlit/secrets.toml`。后续更新 `main` 分支后，Streamlit Cloud 会自动重新部署；如果改了依赖，首次重启会慢一些。详细依赖安装规则见 Streamlit 文档：<https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies>。
 
 ## 引用
 
