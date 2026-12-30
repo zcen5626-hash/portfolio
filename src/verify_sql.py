@@ -106,7 +106,7 @@ def main() -> None:
 
     validation = {
         "engine": f"DuckDB {duckdb.__version__}",
-        "note": "MySQL 8 script is provided but was not executed on this machine.",
+        "note": "DuckDB equivalent; actual MySQL 8.4.11 execution is recorded in data/processed/mysql_validation.json.",
         "sql_files": sorted(path.name for path in Path("sql").glob("*.sql")),
         "sql_totals": {
             "rows": int(totals[0]),
